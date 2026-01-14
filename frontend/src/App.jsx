@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import UserDashboard from "./pages/UserDashboard";
@@ -11,13 +11,17 @@ import UserProfile from "./pages/UserProfile";
 function App() {
   return (
     <Routes>
+
+      {/* DEFAULT ROUTE */}
+      <Route path="/" element={<Navigate to="/login" />} />
+
       {/* PUBLIC ROUTES */}
       <Route element={<MainLayout />}>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
       </Route>
 
-      {/* USER DASHBOARD */}
+      {/* USER ROUTES */}
       <Route
         path="/user"
         element={
@@ -26,6 +30,7 @@ function App() {
           </ProtectedRoute>
         }
       />
+
       <Route
         path="/user/profile"
         element={
@@ -35,7 +40,7 @@ function App() {
         }
       />
 
-      {/* ADMIN DASHBOARD */}
+      {/* ADMIN ROUTES */}
       <Route
         path="/admin"
         element={
@@ -53,6 +58,9 @@ function App() {
           </ProtectedRoute>
         }
       />
+
+      {/* FALLBACK */}
+      <Route path="*" element={<h1>Page Not Found</h1>} />
     </Routes>
   );
 }
